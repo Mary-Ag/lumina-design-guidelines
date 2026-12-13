@@ -1,5 +1,7 @@
 # Luce Design System — AI Reference
 
+In Lumina Suite, read `../CLAUDE.md` first unless already loaded.
+
 ## What is Luce?
 
 Luce (Italian for "light") is the design language for LuminaOS, a precision agriculture control platform for vertical farms and greenhouses. The three-materials metaphor (Void/Glass/Aluminum) draws from automotive instrument design. The name's irony: a dark UI named after light — because in a greenhouse, light is the primary control variable, and every colored pixel is a deliberate signal emerging from the void.
@@ -64,7 +66,7 @@ Two height variants for single-line controls (text inputs, selects, date/time pi
 - Always use explicit height (`h-10`/`h-8`), never padding-only — padding-based sizing produces inconsistent heights across element types and browsers
 - Buttons in forms: match adjacent controls (`h-10` in forms, `h-8` in toolbars)
 - Textareas: no fixed height; use `rows` attribute + `px-3 py-2` padding
-- Canonical CSS class: `.input` (standard) and `.input-compact` (compact) in `index.css`
+- Canonical CSS class: `.input` (standard) and `.input-compact` (compact) in `../lumina-web-ui/src/styles/index.css`
 
 ## Components (20 total)
 
@@ -79,7 +81,7 @@ Two height variants for single-line controls (text inputs, selects, date/time pi
 - **GlassPanel** — universal container. Blur bg, border, top highlight
 - **MetricCard** — label (uppercase 10px), value (mono 20px), optional sparkline, tap-to-expand
 - **DeviceCard** — device name, status pill, sensor summary
-- **StatusPill** — 7 variants: healthy, warning, critical, connected, offline, idle, configuring
+- **StatusPill** — 7 variants: healthy, warning, critical, connected, offline, info, ai (see `components.html#status-pill`)
 - **VerticalBarGauge** — bar with animated fill for primary sensor readings
 - **LEDChannel** — 6 channels (R/G/B/W/UV/IR) with animated bars
 - **RelayPill** — clickable on/off toggle pill
@@ -117,7 +119,7 @@ Persist user preference: `localStorage.setItem('luce-theme', 'light'|'dark')`.
 
 - All text must meet WCAG AA contrast (4.5:1 body, 3:1 large)
 - `--alu-muted` is NEVER for body text — decorative/large only
-- Touch targets: 44pt (iOS), 48dp (Android), 40px (web) minimum
+- Touch targets: 44pt (iOS), 48dp (Android), 40px (web) minimum. Keep compact controls accessible by extending their hit area.
 - Focus: 2px gold `outline` via `:focus-visible`; glass panels use `box-shadow` instead
 - Respect `prefers-reduced-motion`: disable springs, use instant transitions
 
@@ -163,7 +165,7 @@ Persist user preference: `localStorage.setItem('luce-theme', 'light'|'dark')`.
 
 ## Site Structure
 
-Four pages: `index.html` (landing), `foundations.html` (tokens, materials, motion, layout), `components.html` (20 interactive demos), `patterns.html` (layout, navigation, animation, forms), `brand.html` (identity, voice, logos, themes).
+Five pages: `index.html` (landing), `foundations.html` (tokens, materials, motion, layout), `components.html` (20 interactive demos), `patterns.html` (layout, navigation, animation, forms), `brand.html` (identity, voice, logos, themes).
 
 CSS: `css/tokens.css` (design tokens), `css/base.css` (reset + utilities), `css/docs.css` (documentation layout), `css/components.css` (all 20 components), `css/patterns.css` (pattern demos), `css/brand.css` (brand page).
 
